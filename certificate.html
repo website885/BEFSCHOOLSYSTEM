@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Leaving Certificate - BEF Rakhni</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Formal Serif Font for Certificate -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        .cert-wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: var(--border-radius-lg);
+            margin-top: 1rem;
+            overflow-x: auto;
+        }
+
+        .certificate-container {
+            width: 29.7cm;
+            /* A4 Landscape */
+            min-width: 29.7cm;
+            height: 21cm;
+            background: #fff;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 2cm;
+            font-family: 'Playfair Display', serif;
+            color: #222;
+        }
+
+        .certificate-border {
+            position: absolute;
+            top: 1cm;
+            bottom: 1cm;
+            left: 1cm;
+            right: 1cm;
+            border: 4px double var(--primary-color);
+            padding: 20px;
+        }
+
+        .certificate-border-inner {
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--accent-color);
+            position: relative;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .cert-header {
+            margin-bottom: 2rem;
+        }
+
+        .cert-school-name {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .cert-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .cert-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            line-height: 1;
+        }
+
+        .cert-body {
+            font-size: 1.5rem;
+            line-height: 2.2;
+            text-align: justify;
+            text-align-last: center;
+            margin-bottom: 3rem;
+        }
+
+        .fill-blank {
+            display: inline-block;
+            border-bottom: 1px solid #000;
+            min-width: 200px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--primary-color);
+            padding: 0 10px;
+        }
+
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            padding: 0 4rem;
+        }
+
+        .signature-line {
+            width: 250px;
+            border-top: 1px solid #000;
+            text-align: center;
+            padding-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            .certificate-container,
+            .certificate-container * {
+                visibility: visible;
+            }
+
+            .certificate-container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+        }
+
+        /* Mobile Responsive for Certificate */
+        @media (max-width: 768px) {
+            .certificate-container {
+                width: 100%;
+                min-width: 0;
+                height: auto;
+                padding: 1rem;
+            }
+
+            .certificate-border {
+                position: relative;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                padding: 5px;
+                border-width: 2px;
+            }
+
+            .certificate-border-inner {
+                padding: 1rem;
+            }
+
+            .cert-school-name {
+                font-size: 1.5rem;
+            }
+
+            .cert-subtitle {
+                font-size: 0.9rem;
+                margin-bottom: 1rem;
+            }
+
+            .cert-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .cert-body {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                text-align: left;
+                text-align-last: left;
+                margin-bottom: 1.5rem;
+            }
+
+            .fill-blank {
+                min-width: 100px;
+            }
+
+            .cert-footer {
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-top: 2rem;
+                padding: 0;
+                align-items: center;
+            }
+
+            .signature-line {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        /* Ensure it scales to fit mobile printing */
+        @media print and (max-width: 768px) {
+            .certificate-container {
+                width: 100% !important;
+                min-width: 0 !important;
+                height: auto !important;
+                padding: 0.5cm !important;
+            }
+
+            .cert-school-name {
+                font-size: 1.2rem !important;
+            }
+
+            .cert-title {
+                font-size: 1.5rem !important;
+            }
+
+            .cert-body {
+                font-size: 0.8rem !important;
+                line-height: 1.4 !important;
+            }
+
+            .cert-footer {
+                flex-direction: row !important;
+                padding: 0 !important;
+                gap: 1rem !important;
+            }
+
+            .signature-line {
+                font-size: 0.7rem !important;
+                width: 100px !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-transition">
+
+    <div class="app-container">
+        <aside class="sidebar admin-only-block" id="adminSidebar">
+            <!-- Loaded dynamically or static -->
+            <div class="logo-details">
+                <i class="fas fa-school logo-icon"></i>
+                <span class="logo-name">BEF Rakhni</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><i class="fas fa-th-large"></i><span class="link-name">Dashboard</span></a>
+                </li>
+                <li><a href="students.html"><i class="fas fa-user-graduate"></i><span
+                            class="link-name">Students</span></a></li>
+                <li class="admin-only"><a href="teachers.html"><i class="fas fa-chalkboard-teacher"></i><span
+                            class="link-name">Teachers</span></a></li>
+                <li><a href="attendance.html"><i class="fas fa-calendar-check"></i><span
+                            class="link-name">Attendance</span></a></li>
+                <li><a href="results.html"><i class="fas fa-clipboard-list"></i><span class="link-name">Exam
+                            Results</span></a></li>
+                <li class="admin-only"><a href="reports.html"><i class="fas fa-chart-line"></i><span
+                            class="link-name">Reports</span></a></li>
+                <li><a href="id-card.html"><i class="fas fa-id-card"></i><span class="link-name">ID Cards</span></a>
+                </li>
+                <li class="admin-only active"><a href="certificate.html"><i class="fas fa-certificate"></i><span
+                            class="link-name">Certificates</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <nav class="top-navbar">
+                <div class="header-left">
+                    <i class="fas fa-bars" id="sidebar-toggle"></i>
+                    <h2 class="page-title text-gradient">School Leaving Certificate</h2>
+                </div>
+                <div class="header-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fas fa-moon"></i></button>
+                    <div class="profile-menu">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4318FF&color=fff"
+                            class="profile-img">
+                        <div class="profile-details">
+                            <h5 class="user-name-display">Loading...</h5>
+                        </div>
+                        <button class="btn-icon" id="logout-btn" style="width: 30px; height: 30px; margin-left:10px;"><i
+                                class="fas fa-sign-out-alt"></i></button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="table-container animate-slide-up delay-100">
+                <div style="display: flex; gap: 1rem; align-items: flex-end; margin-bottom: 1rem;">
+                    <div class="form-group" style="margin: 0; flex: 1;">
+                        <label class="form-label">Select Student</label>
+                        <select id="studentSelect" class="form-control" onchange="previewCert()">
+                            <option value="">-- Choose Student --</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label">Leaving Date</label>
+                        <input type="date" id="leaveDate" class="form-control" onchange="previewCert()">
+                    </div>
+                    <button class="btn btn-primary" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print Certificate
+                    </button>
+                </div>
+
+                <div class="cert-wrapper">
+                    <!-- ACTUAL CERTIFICATE -->
+                    <div class="certificate-container" id="printableCert">
+                        <div class="certificate-border">
+                            <div class="certificate-border-inner">
+                                <div class="cert-header">
+                                    <i class="fas fa-graduation-cap"
+                                        style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                                    <h1 class="cert-school-name">BEF Community School</h1>
+                                    <div class="cert-subtitle">Rakhni Campus, Education Department</div>
+                                </div>
+
+                                <h2 class="cert-title">School Leaving Certificate</h2>
+
+                                <div class="cert-body">
+                                    This is to certify that Mr/Miss <span class="fill-blank"
+                                        id="certName">___________________</span>
+                                    son/daughter of <span class="fill-blank" id="certFather">___________________</span>
+                                    was a bona fide student of this institution. <br>
+                                    He/She was admitted on record and successfully completed their tenure in Class <span
+                                        class="fill-blank" id="certClass">_______</span>.<br>
+                                    He/She is leaving the school on <span class="fill-blank"
+                                        id="certDate">___________________</span>.<br>
+                                    His/Her conduct and character during the stay at the school have been
+                                    <strong>Excellent</strong>.
+                                </div>
+
+                                <div class="cert-footer">
+                                    <div class="signature-line">Date of Issue</div>
+                                    <div class="signature-line">Headmaster / Principal</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        let allStudents = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('sms_students');
+            if (saved) {
+                allStudents = JSON.parse(saved);
+                const select = document.getElementById('studentSelect');
+                allStudents.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s.id;
+                    opt.textContent = `${s.name} (${s.rollNumber})`;
+                    select.appendChild(opt);
+                });
+            }
+
+            document.getElementById('leaveDate').valueAsDate = new Date();
+            document.getElementById('certDate').innerText = new Date().toLocaleDateString();
+        });
+
+        function previewCert() {
+            const id = document.getElementById('studentSelect').value;
+            const date = document.getElementById('leaveDate').value;
+
+            if (date) {
+                document.getElementById('certDate').innerText = new Date(date).toLocaleDateString();
+            }
+
+            const std = allStudents.find(s => s.id === id);
+            if (!std) return;
+
+            document.getElementById('certName').innerText = std.name;
+            document.getElementById('certFather').innerText = std.fatherName;
+            document.getElementById('certClass').innerText = std.class;
+        }
+    </script>
+</body>
+
+</html>

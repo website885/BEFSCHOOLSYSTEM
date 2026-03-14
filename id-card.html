@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Card Generator - BEF Rakhni</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .id-card-wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: var(--border-radius-lg);
+            margin-top: 2rem;
+        }
+
+        .id-card {
+            width: 5.4cm;
+            /* standard CR80 size width approx */
+            height: 8.6cm;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+            font-family: 'Inter', sans-serif;
+            color: #000;
+        }
+
+        .id-card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: #fff;
+            padding: 1rem 0.5rem 2.5rem 0.5rem;
+            text-align: center;
+            border-bottom-left-radius: 50% 15%;
+            border-bottom-right-radius: 50% 15%;
+        }
+
+        .id-card-header h4 {
+            font-size: 0.8rem;
+            margin: 0;
+            font-family: var(--font-heading);
+            line-height: 1.2;
+            color: #fff;
+        }
+
+        .id-card-photo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            top: 2.5cm;
+            left: 50%;
+            transform: translateX(-50%);
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .id-card-body {
+            padding: 5.5rem 1rem 1rem 1rem;
+            text-align: center;
+        }
+
+        .id-card-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.2rem;
+        }
+
+        .id-card-role {
+            font-size: 0.7rem;
+            color: #666;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .id-card-details {
+            font-size: 0.75rem;
+            text-align: left;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .id-card-details strong {
+            color: #333;
+        }
+
+        .id-card-footer {
+            background: #f8f9fa;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+        }
+
+        .qr-placeholder {
+            width: 30px;
+            height: 30px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ccc;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .sidebar,
+            .top-navbar,
+            .form-group,
+            .btn,
+            .header-left,
+            .header-right {
+                display: none !important;
+            }
+
+            .main-content {
+                padding: 0 !important;
+                margin: 0 !important;
+                background: none !important;
+                width: 100% !important;
+            }
+
+            .app-container {
+                display: block !important;
+                grid-template-columns: 1fr !important;
+            }
+
+            .id-card-wrapper {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: none !important;
+                justify-content: flex-start !important;
+                box-shadow: none !important;
+            }
+
+            .id-card {
+                box-shadow: none;
+                border: 1px dashed #ccc;
+                margin: 0;
+                page-break-inside: avoid;
+                width: 5.4cm !important;
+                height: 8.6cm !important;
+            }
+
+            @page {
+                size: portrait;
+                margin: 0.5cm;
+            }
+        }
+
+        /* Mobile Screen Adjustments */
+        @media (max-width: 480px) {
+            .id-card-wrapper {
+                padding: 1rem 0;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-transition">
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-details">
+                <i class="fas fa-school logo-icon"></i>
+                <span class="logo-name">BEF Rakhni</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><i class="fas fa-th-large"></i><span class="link-name">Dashboard</span></a>
+                </li>
+                <li><a href="students.html"><i class="fas fa-user-graduate"></i><span
+                            class="link-name">Students</span></a></li>
+                <li class="admin-only"><a href="teachers.html"><i class="fas fa-chalkboard-teacher"></i><span
+                            class="link-name">Teachers</span></a></li>
+                <li><a href="attendance.html"><i class="fas fa-calendar-check"></i><span
+                            class="link-name">Attendance</span></a></li>
+                <li><a href="results.html"><i class="fas fa-clipboard-list"></i><span class="link-name">Exam
+                            Results</span></a></li>
+                <li class="admin-only"><a href="reports.html"><i class="fas fa-chart-line"></i><span
+                            class="link-name">Reports</span></a></li>
+                <li class="active"><a href="id-card.html"><i class="fas fa-id-card"></i><span class="link-name">ID
+                            Cards</span></a></li>
+                <li class="admin-only"><a href="certificate.html"><i class="fas fa-certificate"></i><span
+                            class="link-name">Certificates</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <nav class="top-navbar">
+                <div class="header-left">
+                    <i class="fas fa-bars" id="sidebar-toggle"></i>
+                    <h2 class="page-title text-gradient">Generate ID Card</h2>
+                </div>
+                <div class="header-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fas fa-moon"></i></button>
+                    <div class="profile-menu">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4318FF&color=fff"
+                            class="profile-img">
+                        <div class="profile-details">
+                            <h5 class="user-name-display">Loading...</h5>
+                        </div>
+                        <button class="btn-icon" id="logout-btn" style="width: 30px; height: 30px; margin-left:10px;"><i
+                                class="fas fa-sign-out-alt"></i></button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="table-container animate-slide-up delay-100">
+                <div style="display: flex; gap: 1rem; align-items: flex-end; margin-bottom: 1rem;">
+                    <div class="form-group" style="margin: 0; flex: 1;">
+                        <label class="form-label">Search Student</label>
+                        <select id="studentSelect" class="form-control" onchange="previewCard()">
+                            <option value="">-- Select Student --</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-secondary" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print ID Card
+                    </button>
+                </div>
+
+                <div class="id-card-wrapper">
+                    <!-- ACTUAL ID CARD TO BE PRINTED -->
+                    <div class="id-card" id="printableCard">
+                        <div class="id-card-header">
+                            <h4>BEF COMMUNITY SCHOOL</h4>
+                            <p style="font-size: 0.6rem; opacity: 0.9; margin-top:2px;">Rakhni Campus</p>
+                        </div>
+
+                        <img src="" alt="Student Photo" class="id-card-photo" id="cPhoto">
+
+                        <div class="id-card-body">
+                            <h2 class="id-card-name" id="cName">Student Name</h2>
+                            <p class="id-card-role">Student</p>
+
+                            <div class="id-card-details">
+                                <p><strong>Father:</strong> <span id="cFather">...</span></p>
+                                <p><strong>Class:</strong> <span id="cClass">...</span></p>
+                                <p><strong>Roll No:</strong> <span id="cRoll">...</span></p>
+                                <p><strong>Govt ID:</strong> <span id="cGovtId">...</span></p>
+                                <p><strong>Blood:</strong> <span id="cBloodGroup">...</span></p>
+                                <p><strong>DOB:</strong> <span id="cDob">...</span></p>
+                            </div>
+                        </div>
+
+                        <div class="id-card-footer">
+                            <div class="qr-placeholder"><i class="fas fa-qrcode"
+                                    style="font-size:1.2rem; color:#000;"></i></div>
+                            <div style="text-align: right;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Signature_Placeholder.png"
+                                    style="width: 50px; opacity:0; display:block; height:15px;">
+                                <p
+                                    style="font-size: 0.5rem; color: #666; border-top: 1px solid #ccc; padding-top:2px; margin:0;">
+                                    Principal Sign</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        let allStudents = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('sms_students');
+            if (saved) {
+                allStudents = JSON.parse(saved);
+                const select = document.getElementById('studentSelect');
+                allStudents.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s.id;
+                    opt.textContent = `${s.name} (${s.rollNumber} - ${s.class})`;
+                    select.appendChild(opt);
+                });
+            }
+        });
+
+        function previewCard() {
+            const id = document.getElementById('studentSelect').value;
+            const std = allStudents.find(s => s.id === id);
+            if (!std) return;
+
+            document.getElementById('cName').innerText = std.name;
+            document.getElementById('cFather').innerText = std.fatherName;
+            document.getElementById('cClass').innerText = `${std.class} (${std.section})`;
+            document.getElementById('cRoll').innerText = std.rollNumber;
+            document.getElementById('cGovtId').innerText = std.nationalId || 'N/A';
+            document.getElementById('cBloodGroup').innerText = std.bloodGroup || 'N/A';
+            document.getElementById('cDob').innerText = std.dob;
+
+            const photoFallback = std.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(std.name)}&background=4318FF&color=fff`;
+            document.getElementById('cPhoto').src = photoFallback;
+        }
+    </script>
+</body>
+
+</html>

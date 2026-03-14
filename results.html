@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results - BEF community school Rakhni</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Specific Result Card Print Styles */
+        @media print {
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .app-container {
+                display: none !important;
+            }
+
+            #reportModalOverlay,
+            #reportModalOverlay * {
+                visibility: visible;
+            }
+
+            #reportModalOverlay {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100vh !important;
+                background: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            #reportModal {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                position: relative !important;
+                overflow: visible !important;
+            }
+
+            .modal-header,
+            .btn-primary {
+                display: none !important;
+            }
+
+            #reportModalBody {
+                padding: 0 !important;
+            }
+
+            .result-card-container {
+                border: none !important;
+                padding: 1.5rem !important;
+                background: #fff !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                position: relative !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 100% !important;
+                max-height: 100vh !important;
+                page-break-inside: avoid !important;
+                page-break-after: avoid !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+            }
+
+            .result-header {
+                padding-bottom: 0.5rem !important;
+                margin-bottom: 1rem !important;
+            }
+
+            .result-header h1 {
+                font-size: 1.5rem !important;
+            }
+
+            .student-details-grid {
+                margin-bottom: 1rem !important;
+                padding: 1rem !important;
+                gap: 1rem !important;
+            }
+
+            .student-details-info {
+                gap: 0.5rem !important;
+            }
+
+            .detail-item strong {
+                font-size: 1rem !important;
+            }
+
+            .modern-table {
+                margin-bottom: 1rem !important;
+            }
+
+            .modern-table th,
+            .modern-table td {
+                padding: 0.5rem 1rem !important;
+            }
+
+            .result-metrics {
+                margin-top: 1rem !important;
+                gap: 0.5rem !important;
+            }
+
+            .metric-box {
+                padding: 0.75rem !important;
+            }
+
+            .metric-box h2 {
+                font-size: 1.2rem !important;
+            }
+
+            .signatures {
+                margin-top: 2rem !important;
+            }
+
+            .modern-table {
+                border: 1px solid #ddd !important;
+            }
+
+            .modern-table th,
+            .modern-table td {
+                border-bottom: 1px solid #ddd !important;
+                color: #000 !important;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            p,
+            span {
+                color: #000 !important;
+            }
+
+            /* Print background enforcement for metrics */
+            .metric-box,
+            .student-details-grid {
+                background: rgba(0, 0, 0, 0.05) !important;
+            }
+
+            .metric-box.grade-bg {
+                background: rgba(1, 181, 116, 0.1) !important;
+            }
+
+            /* Close/dismiss icon hidden in print */
+            button.btn-icon {
+                display: none !important;
+            }
+        }
+
+        .result-card-container {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f4f7fe 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        .result-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 8rem;
+            pointer-events: none;
+            z-index: 0;
+            font-weight: 800;
+            opacity: 1 !important;
+        }
+
+        .result-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+        }
+
+        .result-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .student-details-grid {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.02);
+            position: relative;
+            z-index: 1;
+        }
+
+        .student-details-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            text-align: left;
+        }
+
+        .detail-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-item span {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-item strong {
+            color: var(--text-main);
+            font-size: 1.1rem;
+        }
+
+        .result-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .metric-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            border-left: 4px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .metric-box.grade-bg {
+            border-left-color: var(--success);
+            background: linear-gradient(to right, rgba(1, 181, 116, 0.05), transparent);
+        }
+
+        .signatures {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sig-line {
+            width: 150px;
+            border-top: 1px solid var(--text-main);
+            text-align: center;
+            padding-top: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition-fast);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(67, 24, 255, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .marks-input {
+            width: 70px;
+            padding: 0.4rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        /* Mobile Responsive for Result Card */
+        @media (max-width: 768px) {
+            .student-details-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .student-details-info {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .result-metrics {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .signatures {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: center;
+                margin-top: 2rem;
+            }
+
+            .result-card-container {
+                padding: 1.5rem;
+            }
+
+            .result-watermark {
+                font-size: 4rem;
+            }
+
+            .result-header h1 {
+                font-size: 1.3rem;
+            }
+
+            .modern-table {
+                font-size: 0.85rem;
+            }
+
+            .modern-table th,
+            .modern-table td {
+                padding: 0.5rem;
+            }
+        }
+
+        /* Mobile Print Adjustments */
+        @media print and (max-width: 768px) {
+            .result-card-container {
+                padding: 0.5rem !important;
+            }
+
+            .student-details-grid {
+                grid-template-columns: 1fr !important;
+                padding: 0.5rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+
+            .student-details-info {
+                grid-template-columns: 1fr 1fr !important;
+            }
+
+            .result-metrics {
+                grid-template-columns: repeat(3, 1fr) !important;
+                margin-top: 1rem !important;
+            }
+
+            .metric-box {
+                padding: 0.5rem !important;
+            }
+
+            .metric-box h2 {
+                font-size: 1rem !important;
+            }
+
+            .signatures {
+                flex-direction: row !important;
+                justify-content: space-between !important;
+                margin-top: 1.5rem !important;
+            }
+
+            .sig-line {
+                width: 100px !important;
+                font-size: 0.7rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-transition">
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-details">
+                <i class="fas fa-school logo-icon"></i>
+                <span class="logo-name">BEF Rakhni</span>
+            </div>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="dashboard.html">
+                        <i class="fas fa-th-large"></i>
+                        <span class="link-name">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="students.html">
+                        <i class="fas fa-user-graduate"></i>
+                        <span class="link-name">Students</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="teachers.html">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span class="link-name">Teachers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance.html">
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="link-name">Attendance</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="results.html">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span class="link-name">Exam Results</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="reports.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="link-name">Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="id-card.html">
+                        <i class="fas fa-id-card"></i>
+                        <span class="link-name">ID Cards</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="certificate.html">
+                        <i class="fas fa-certificate"></i>
+                        <span class="link-name">Certificates</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <nav class="top-navbar">
+                <div class="header-left">
+                    <i class="fas fa-bars" id="sidebar-toggle"></i>
+                    <h2 class="page-title text-gradient">Result Management</h2>
+                </div>
+
+                <div class="header-right">
+                    <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="profile-menu">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4318FF&color=fff"
+                            alt="User Profile" class="profile-img">
+                        <div class="profile-details">
+                            <h5 class="user-name-display">Loading...</h5>
+                        </div>
+                        <button class="btn-icon" id="logout-btn" title="Logout"
+                            style="width: 30px; height: 30px; margin-left:10px;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="table-container animate-slide-up delay-100" style="margin-top: 1rem;">
+
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('viewResults')">View Results</button>
+                    <button class="tab-btn" onclick="switchTab('enterMarks')">Enter Marks</button>
+                </div>
+
+                <!-- SECTION: VIEW RESULTS -->
+                <div id="viewResults" class="tab-content active">
+                    <div class="table-header">
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <select id="viewClassFilter" class="form-control" style="width: 150px;"
+                                onchange="renderResultsView()">
+                                <option value="Nursery">Nursery</option>
+                                <option value="Prep">Prep</option>
+                                <option value="1st">1st Grade</option>
+                                <option value="2nd">2nd Grade</option>
+                                <option value="3rd">3rd Grade</option>
+                                <option value="4th">4th Grade</option>
+                                <option value="5th" selected>5th Grade</option>
+                                <option value="6th">6th Grade</option>
+                                <option value="7th">7th Grade</option>
+                                <option value="8th">8th Grade</option>
+                            </select>
+                            <select id="viewTermFilter" class="form-control" style="width: 150px;"
+                                onchange="renderResultsView()">
+                                <option value="Mid Term">Mid Term</option>
+                                <option value="Final Term">Final Term</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Roll #</th>
+                                <th>Student Name</th>
+                                <th>Total Marks</th>
+                                <th>Obtained</th>
+                                <th>Percentage</th>
+                                <th>Grade</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <!-- Dynamic records -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- SECTION: ENTER MARKS -->
+                <div id="enterMarks" class="tab-content">
+                    <div class="table-header">
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <select id="enterClassFilter" class="form-control" style="width: 150px;"
+                                onchange="loadStudentsForMarks()">
+                                <option value="Nursery">Nursery</option>
+                                <option value="Prep">Prep</option>
+                                <option value="1st">1st Grade</option>
+                                <option value="2nd">2nd Grade</option>
+                                <option value="3rd">3rd Grade</option>
+                                <option value="4th">4th Grade</option>
+                                <option value="5th" selected>5th Grade</option>
+                            </select>
+                            <select id="enterTermFilter" class="form-control" style="width: 150px;"
+                                onchange="loadStudentsForMarks()">
+                                <option value="Mid Term">Mid Term</option>
+                                <option value="Final Term">Final Term</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveAllMarks()">
+                            <i class="fas fa-save"></i> Save Marks
+                        </button>
+                    </div>
+
+                    <div
+                        style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; background: rgba(0,0,0,0.03); padding: 1rem; border-radius: var(--border-radius-sm);">
+                        <div style="flex: 1; min-width: 150px;">
+                            <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Subject 1
+                                Name</label>
+                            <input type="text" id="custSubj1" class="form-control" value="English"
+                                onchange="updateCustomSubjects()" style="padding: 0.4rem;">
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Subject 2
+                                Name</label>
+                            <input type="text" id="custSubj2" class="form-control" value="Urdu"
+                                onchange="updateCustomSubjects()" style="padding: 0.4rem;">
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Subject 3
+                                Name</label>
+                            <input type="text" id="custSubj3" class="form-control" value="Math"
+                                onchange="updateCustomSubjects()" style="padding: 0.4rem;">
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Subject 4
+                                Name</label>
+                            <input type="text" id="custSubj4" class="form-control" value="Science"
+                                onchange="updateCustomSubjects()" style="padding: 0.4rem;">
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Subject 5
+                                Name</label>
+                            <input type="text" id="custSubj5" class="form-control" value="History"
+                                onchange="updateCustomSubjects()" style="padding: 0.4rem;">
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Subject 6
+                                Name</label>
+                            <input type="text" id="custSubj6" class="form-control" value="Geography"
+                                onchange="updateCustomSubjects()" style="padding: 0.4rem;">
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Subject 7
+                                Name</label>
+                            <input type="text" id="custSubj7" class="form-control" value="Computer"
+                                onchange="updateCustomSubjects()" style="padding: 0.4rem;">
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <label class="form-label" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Subject 8
+                                Name</label>
+                            <input type="text" id="custSubj8" class="form-control" value="Art"
+                                onchange="updateCustomSubjects()" style="padding: 0.4rem;">
+                        </div>
+                    </div>
+
+                    <div class="badge badge-info" style="margin-bottom: 1rem;">Note: Max marks per subject is 100.</div>
+
+                    <div class="table-container"
+                        style="padding:0; box-shadow:none; border:none; background:transparent;">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>Roll #</th>
+                                    <th>Student Name</th>
+                                    <th id="th_subj1">English</th>
+                                    <th id="th_subj2">Urdu</th>
+                                    <th id="th_subj3">Math</th>
+                                    <th id="th_subj4">Science</th>
+                                    <th id="th_subj5">History</th>
+                                    <th id="th_subj6">Geography</th>
+                                    <th id="th_subj7">Computer</th>
+                                    <th id="th_subj8">Art</th>
+                                </tr>
+                            </thead>
+                            <tbody id="enterMarksBody">
+                                <!-- Dynamic records -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Individual Results Modal -->
+    <div class="modal-overlay" id="reportModalOverlay">
+        <div class="modal" id="reportModal" style="max-width: 800px; padding: 0;">
+            <div class="modal-header"
+                style="padding: 1rem 1.5rem; background: var(--sidebar-bg); border-bottom: 1px solid var(--border-color); border-radius: 16px 16px 0 0;">
+                <h3 style="margin: 0;">Student Result Card</h3>
+                <button class="btn-icon" onclick="closeModal('reportModalOverlay')"
+                    style="width: 30px; height:30px; border:none; background:transparent;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="reportModalBody" style="padding: 0;">
+                <!-- Filled dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/results.js?v=2.1"></script>
+</body>
+
+</html>

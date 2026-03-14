@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Teachers - BEF community school Rakhni</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="page-transition">
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-details">
+                <i class="fas fa-school logo-icon"></i>
+                <span class="logo-name">BEF Rakhni</span>
+            </div>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="dashboard.html">
+                        <i class="fas fa-th-large"></i>
+                        <span class="link-name">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="students.html">
+                        <i class="fas fa-user-graduate"></i>
+                        <span class="link-name">Students</span>
+                    </a>
+                </li>
+                <li class="admin-only active">
+                    <a href="teachers.html">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span class="link-name">Teachers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance.html">
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="link-name">Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="results.html">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span class="link-name">Exam Results</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="reports.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="link-name">Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="id-card.html">
+                        <i class="fas fa-id-card"></i>
+                        <span class="link-name">ID Cards</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="certificate.html">
+                        <i class="fas fa-certificate"></i>
+                        <span class="link-name">Certificates</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <nav class="top-navbar">
+                <div class="header-left">
+                    <i class="fas fa-bars" id="sidebar-toggle"></i>
+                    <h2 class="page-title text-gradient">Teacher Staff</h2>
+                </div>
+
+                <div class="header-right">
+                    <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="profile-menu">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4318FF&color=fff"
+                            alt="User Profile" class="profile-img">
+                        <div class="profile-details">
+                            <h5 class="user-name-display">Loading...</h5>
+                        </div>
+                        <button class="btn-icon" id="logout-btn" title="Logout"
+                            style="width: 30px; height: 30px; margin-left:10px;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Table Container -->
+            <div class="table-container animate-slide-up delay-100">
+                <div class="table-header">
+                    <div class="search-box" style="margin-left: 0;">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchTeacher" placeholder="Search by name or subject...">
+                    </div>
+                    <button class="btn btn-primary shadow-hover" onclick="openTeacherModal()">
+                        <i class="fas fa-plus"></i> Add New Teacher
+                    </button>
+                </div>
+
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Subject</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Documents</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacherTableBody">
+                        <!-- Dynamic Rows -->
+                    </tbody>
+                </table>
+
+                <div id="noDataMessage" class="hidden"
+                    style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                    <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <p>No teachers found.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Teacher -->
+    <div class="modal-overlay" id="teacherModalOverlay">
+        <div class="modal" id="teacherModal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Register Teacher</h3>
+                <button class="btn-icon" onclick="closeModal('teacherModalOverlay')"
+                    style="width: 30px; height:30px; border:none; background:transparent;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="teacherForm">
+                    <input type="hidden" id="teacherId">
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="teacherName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <input type="text" id="subject" class="form-control" placeholder="e.g. Mathematics"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Contact Phone</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label class="form-label">Residential Address</label>
+                            <input type="text" id="address" class="form-control" required>
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label class="form-label">Profile Photo (Upload)</label>
+                            <input type="file" id="teacherPhotoFile" class="form-control" accept="image/*"
+                                onchange="processImageUpload(event, 'teacherPhotoDataUrl', 'teacherPhotoPreview')">
+                            <input type="hidden" id="teacherPhotoDataUrl">
+                            <img id="teacherPhotoPreview" src=""
+                                style="display:none; width: 60px; height: 60px; border-radius: 50%; object-fit: cover; margin-top: 10px; border: 2px solid var(--primary-color);">
+                        </div>
+                        <div class="form-group"
+                            style="grid-column: span 2; border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 0.5rem;">
+                            <label class="form-label">Teacher Documents (Upload multiple)</label>
+                            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+                                <input type="text" id="docNameInput" class="form-control"
+                                    placeholder="Doc Name (e.g., Degree, ID)" style="flex: 1;">
+                                <input type="file" id="docFileInput" class="form-control" style="flex: 1;"
+                                    accept="image/*,.pdf,.doc,.docx">
+                                <button type="button" class="btn btn-secondary" onclick="addTeacherDocument()"
+                                    style="padding: 0.8rem 1rem;">Add</button>
+                            </div>
+                            <div id="teacherDocsList"
+                                style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 150px; overflow-y: auto;">
+                                <!-- Document items appear here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer" style="padding: 1.5rem 0 0 0; border: none; margin-top: 1rem;">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="closeModal('teacherModalOverlay')">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="saveTeacherBtn">Save Staff</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/teachers.js"></script>
+</body>
+
+</html>

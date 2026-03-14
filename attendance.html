@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - BEF community school Rakhni</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition-fast);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(67, 24, 255, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .attendance-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .date-picker-wrap {
+            display: flex;
+            align-items: center;
+            background: var(--sidebar-bg);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-sm);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .date-picker-wrap input {
+            border: none;
+            background: transparent;
+            outline: none;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            margin-left: 0.5rem;
+        }
+
+        .status-btn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--sidebar-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            transition: var(--transition-fast);
+        }
+
+        .status-btn.present {
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .status-btn.present.active {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .status-btn.absent {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .status-btn.absent.active {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .status-btn.leave {
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+
+        .status-btn.leave.active {
+            background: var(--warning);
+            color: #fff;
+        }
+
+        .time-badge {
+            background: var(--info-bg);
+            color: var(--info);
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="page-transition">
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-details">
+                <i class="fas fa-school logo-icon"></i>
+                <span class="logo-name">BEF Rakhni</span>
+            </div>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="dashboard.html">
+                        <i class="fas fa-th-large"></i>
+                        <span class="link-name">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="students.html">
+                        <i class="fas fa-user-graduate"></i>
+                        <span class="link-name">Students</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="teachers.html">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span class="link-name">Teachers</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="attendance.html">
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="link-name">Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="results.html">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span class="link-name">Exam Results</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="reports.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="link-name">Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="id-card.html">
+                        <i class="fas fa-id-card"></i>
+                        <span class="link-name">ID Cards</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="certificate.html">
+                        <i class="fas fa-certificate"></i>
+                        <span class="link-name">Certificates</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <nav class="top-navbar">
+                <div class="header-left">
+                    <i class="fas fa-bars" id="sidebar-toggle"></i>
+                    <h2 class="page-title text-gradient">Daily Attendance</h2>
+                </div>
+
+                <div class="header-right">
+                    <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="profile-menu">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4318FF&color=fff"
+                            alt="User Profile" class="profile-img">
+                        <div class="profile-details">
+                            <h5 class="user-name-display">Loading...</h5>
+                        </div>
+                        <button class="btn-icon" id="logout-btn" title="Logout"
+                            style="width: 30px; height: 30px; margin-left:10px;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="table-container animate-slide-up delay-100" style="margin-top: 1rem;">
+
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('studentTab')">Student Attendance</button>
+                    <button class="tab-btn admin-only" onclick="switchTab('teacherTab')">Teacher Attendance</button>
+                </div>
+
+                <div class="table-header">
+                    <div class="date-picker-wrap">
+                        <i class="fas fa-calendar-alt text-muted"></i>
+                        <input type="date" id="attendanceDate" onchange="loadAttendanceData()">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveAttendance()">
+                        <i class="fas fa-save"></i> Save All Attendance
+                    </button>
+                </div>
+
+                <!-- Section: Student Attendance -->
+                <div id="studentTab" class="tab-content active">
+                    <div style="margin-bottom: 1rem; display: flex; gap: 1rem;">
+                        <select id="filterClass" class="form-control" style="max-width: 200px;"
+                            onchange="renderStudentAttendance()">
+                            <option value="">All Classes</option>
+                            <option value="Nursery">Nursery</option>
+                            <option value="Prep">Prep</option>
+                            <option value="1st">1st Grade</option>
+                            <option value="2nd">2nd Grade</option>
+                            <option value="3rd">3rd Grade</option>
+                            <option value="4th">4th Grade</option>
+                            <option value="5th">5th Grade</option>
+                            <option value="6th">6th Grade</option>
+                            <option value="7th">7th Grade</option>
+                            <option value="8th">8th Grade</option>
+                        </select>
+                    </div>
+
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Roll #</th>
+                                <th>Student Name</th>
+                                <th>Class</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentAttBody">
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Section: Teacher Attendance -->
+                <div id="teacherTab" class="tab-content">
+                    <div class="badge badge-warning" style="margin-bottom: 1.5rem; display: inline-block;">
+                        <i class="fas fa-info-circle"></i> Requires Morning & Closing marks
+                    </div>
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Teacher Name</th>
+                                <th>Subject</th>
+                                <th>Morning (In)</th>
+                                <th>Closing (Out)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherAttBody">
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/attendance.js"></script>
+</body>
+
+</html>

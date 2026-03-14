@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BEF community school Rakhni</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="page-transition">
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-details">
+                <i class="fas fa-school logo-icon"></i>
+                <span class="logo-name">BEF Rakhni</span>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active">
+                    <a href="dashboard.html">
+                        <i class="fas fa-th-large"></i>
+                        <span class="link-name">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="students.html">
+                        <i class="fas fa-user-graduate"></i>
+                        <span class="link-name">Students</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="teachers.html">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span class="link-name">Teachers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance.html">
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="link-name">Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="results.html">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span class="link-name">Exam Results</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="reports.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="link-name">Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="id-card.html">
+                        <i class="fas fa-id-card"></i>
+                        <span class="link-name">ID Cards</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="certificate.html">
+                        <i class="fas fa-certificate"></i>
+                        <span class="link-name">Certificates</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <nav class="top-navbar">
+                <div class="header-left">
+                    <i class="fas fa-bars" id="sidebar-toggle"></i>
+                    <h2 class="page-title text-gradient">Dashboard Overview</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search anything...">
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn-icon" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                    </button>
+
+                    <div class="profile-menu">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4318FF&color=fff"
+                            alt="User Profile" class="profile-img">
+                        <div class="profile-details">
+                            <h5 class="user-name-display">Loading...</h5>
+                            <p class="user-role-display">Role</p>
+                        </div>
+                        <button class="btn-icon" id="logout-btn" title="Logout"
+                            style="width: 30px; height: 30px; margin-left:10px;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Dashboard Statistics -->
+            <div class="stats-grid">
+                <!-- Card 1 -->
+                <div class="stat-card animate-slide-up delay-100">
+                    <div class="stat-icon primary">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p>Total Students</p>
+                        <h3 id="statStudents">482</h3>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="stat-card animate-slide-up delay-200">
+                    <div class="stat-icon success">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p>Total Teachers</p>
+                        <h3 id="statTeachers">24</h3>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="stat-card animate-slide-up delay-300">
+                    <div class="stat-icon warning">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p>Today's Attendance</p>
+                        <h3 id="statAttendance">95%</h3>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="stat-card animate-slide-up delay-400">
+                    <div class="stat-icon danger">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p>Recent Activities</p>
+                        <h3>12</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Charts -->
+            <div class="charts-grid">
+                <div class="chart-card animate-slide-up delay-500">
+                    <div class="chart-header">
+                        <h3>Student Enrollment Growth</h3>
+                        <div class="badge badge-success">+15% this year</div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card animate-slide-up delay-600">
+                    <div class="chart-header">
+                        <h3>Attendance Statistics</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Init Mock Data for charts if not exists
+        if (!localStorage.getItem('sms_students')) {
+            // We'll hydrate the actual array in students.js, but just showing UI here.
+        }
+
+        // Initialize Chart.js
+        window.renderCharts = function () {
+            const rootStyle = getComputedStyle(document.body);
+            const primaryColor = rootStyle.getPropertyValue('--primary-color').trim() || '#4318FF';
+            const accentColor = rootStyle.getPropertyValue('--accent-color').trim() || '#00E5FF';
+            const textColor = rootStyle.getPropertyValue('--text-main').trim() || '#2B3674';
+            const gridColor = rootStyle.getPropertyValue('--border-color').trim() || 'rgba(0,0,0,0.1)';
+
+            Chart.defaults.color = textColor;
+            Chart.defaults.font.family = "'Inter', sans-serif";
+
+            // Growth Chart
+            const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+
+            // Create Gradient for Line
+            let gradient = ctxGrowth.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, primaryColor);
+            gradient.addColorStop(1, 'rgba(67, 24, 255, 0)');
+
+            if (window.myGrowthChart) window.myGrowthChart.destroy();
+            window.myGrowthChart = new Chart(ctxGrowth, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Total Students',
+                        data: [420, 425, 432, 440, 445, 450, 452, 460, 470, 475, 480, 482],
+                        borderColor: primaryColor,
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        pointBackgroundColor: accentColor,
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: primaryColor,
+                        fill: true,
+                        tension: 0.4 // Creates nice curve
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            grid: { color: gridColor, borderDash: [5, 5] },
+                            ticks: { min: 400, stepSize: 20 }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    animation: { duration: 2000, easing: 'easeOutQuart' }
+                }
+            });
+
+            // Attendance Doughnut Chart
+            const ctxAtt = document.getElementById('attendanceChart').getContext('2d');
+            if (window.myAttChart) window.myAttChart.destroy();
+            window.myAttChart = new Chart(ctxAtt, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Present', 'Absent', 'On Leave'],
+                    datasets: [{
+                        data: [85, 10, 5],
+                        backgroundColor: [
+                            rootStyle.getPropertyValue('--success').trim() || '#01B574',
+                            rootStyle.getPropertyValue('--danger').trim() || '#EE5D50',
+                            rootStyle.getPropertyValue('--warning').trim() || '#FFCE20'
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    animation: { animateScale: true, animateRotate: true, duration: 1500 }
+                }
+            });
+        };
+
+        // Render charts on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Small timeout to let CSS variables apply if theme switches quickly
+            setTimeout(window.renderCharts, 100);
+        });
+
+    </script>
+</body>
+
+</html>

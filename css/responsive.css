@@ -1,0 +1,134 @@
+/* Responsive Layout Breakpoints */
+
+/* Large screens down to tablet landscape */
+@media (max-width: 1200px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablets Landscape & Smaller Desktops */
+@media (max-width: 992px) {
+    /* Make the app container 1 column */
+    .app-container {
+        display: block; /* Disconnect from grid */
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* Make sidebar an overlay fixed to the left */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -100%; /* Hidden by default */
+        height: 100vh;
+        width: var(--sidebar-width) !important;
+        z-index: 9999;
+        transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Reveal sidebar when active */
+    .app-container.sidebar-active .sidebar {
+        left: 0;
+    }
+
+    /* Keep logos and links visible inside the sidebar */
+    .app-container .logo-name,
+    .app-container .link-name {
+        display: block !important;
+        opacity: 1;
+    }
+
+    /* Reduce table container padding */
+    .table-container {
+        padding: 1rem;
+    }
+}
+
+/* Tablets Portrait & Large Phones */
+@media (max-width: 768px) {
+    .header-left {
+        gap: 0.5rem;
+    }
+
+    .page-title {
+        font-size: 1.25rem;
+        /* Allow title to truncate if needed */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 150px;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .profile-details {
+        display: none;
+    }
+
+    .profile-menu {
+        padding-right: 0.5rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .modern-table {
+        min-width: 600px;
+    }
+
+    .main-content {
+        padding: 0 1rem 1rem 1rem;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .modal {
+        width: 95%;
+        margin: 1rem;
+    }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+    .sidebar {
+        width: 85% !important; /* Take up most of screen on very small devices */
+        max-width: 320px;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        margin-right: 1rem;
+    }
+
+    .stat-info h3 {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - BEF community school Rakhni</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .report-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .report-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .report-output {
+            background: #fff;
+            /* Force white for printing cleanly */
+            color: #000;
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            min-height: 400px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* Specific Light-theme overrides for the strictly printed report box */
+        .report-output .modern-table th {
+            color: #444;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .report-output .modern-table tbody tr {
+            background: #fff;
+            box-shadow: none;
+            border-bottom: 1px solid #eee;
+        }
+
+        .report-output .modern-table td {
+            color: #222;
+        }
+
+        /* Print Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            .report-output,
+            .report-output * {
+                visibility: visible;
+                color: #000 !important;
+            }
+
+            .report-output {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .app-container {
+                display: block;
+            }
+
+            .sidebar,
+            .top-navbar,
+            .report-controls {
+                display: none !important;
+            }
+
+            .modern-table {
+                border: 1px solid #ddd;
+            }
+
+            .modern-table th,
+            .modern-table td {
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-transition">
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-details">
+                <i class="fas fa-school logo-icon"></i>
+                <span class="logo-name">BEF Rakhni</span>
+            </div>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="dashboard.html">
+                        <i class="fas fa-th-large"></i>
+                        <span class="link-name">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="students.html">
+                        <i class="fas fa-user-graduate"></i>
+                        <span class="link-name">Students</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="teachers.html">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span class="link-name">Teachers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance.html">
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="link-name">Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="results.html">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span class="link-name">Exam Results</span>
+                    </a>
+                </li>
+                <li class="admin-only active">
+                    <a href="reports.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="link-name">Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="id-card.html">
+                        <i class="fas fa-id-card"></i>
+                        <span class="link-name">ID Cards</span>
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="certificate.html">
+                        <i class="fas fa-certificate"></i>
+                        <span class="link-name">Certificates</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <nav class="top-navbar">
+                <div class="header-left">
+                    <i class="fas fa-bars" id="sidebar-toggle"></i>
+                    <h2 class="page-title text-gradient">System Reports</h2>
+                </div>
+
+                <div class="header-right">
+                    <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="profile-menu">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4318FF&color=fff"
+                            alt="User Profile" class="profile-img">
+                        <div class="profile-details">
+                            <h5 class="user-name-display">Loading...</h5>
+                        </div>
+                        <button class="btn-icon" id="logout-btn" title="Logout"
+                            style="width: 30px; height: 30px; margin-left:10px;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="table-container animate-slide-up delay-100" style="margin-top: 1rem;">
+
+                <div class="report-controls glass-panel" style="padding: 1.5rem;">
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label">Select Report Type</label>
+                        <select id="reportType" class="form-control" onchange="toggleReportOptions()">
+                            <option value="student_list">Student List</option>
+                            <option value="attendance_summary">Attendance Summary (Students)</option>
+                            <option value="exam_results">Exam Performance Summary</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin: 0;" id="classFilterGroup">
+                        <label class="form-label">Select Class</label>
+                        <select id="reportClass" class="form-control">
+                            <option value="all">All Classes</option>
+                            <option value="Nursery">Nursery</option>
+                            <option value="Prep">Prep</option>
+                            <option value="1st">1st Grade</option>
+                            <option value="2nd">2nd Grade</option>
+                            <option value="3rd">3rd Grade</option>
+                            <option value="4th">4th Grade</option>
+                            <option value="5th">5th Grade</option>
+                            <option value="6th">6th Grade</option>
+                            <option value="7th">7th Grade</option>
+                            <option value="8th">8th Grade</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin: 0; display: none;" id="termFilterGroup">
+                        <label class="form-label">Select Term</label>
+                        <select id="reportTerm" class="form-control">
+                            <option value="Mid Term">Mid Term</option>
+                            <option value="Final Term">Final Term</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; align-items: flex-end; gap: 1rem;">
+                        <button class="btn btn-primary" style="flex:1;" onclick="generateReport()">Generate</button>
+                        <button class="btn btn-secondary" onclick="window.print()" title="Export / Print PDF"><i
+                                class="fas fa-print"></i></button>
+                    </div>
+                </div>
+
+                <!-- Generated Report Output (Optimized for Printing) -->
+                <div class="report-output" id="printableReport">
+                    <div style="text-align: center; margin-bottom: 2rem; color: #4318FF;">
+                        <i class="fas fa-school" style="font-size: 3rem; margin-bottom: 0.5rem;"></i>
+                        <h2>BEF community school Rakhni</h2>
+                        <h4 style="color: #666; font-weight: 500;">Administrative Report</h4>
+                    </div>
+
+                    <div id="reportDynamicContent">
+                        <div style="text-align: center; margin-top: 5rem; color: #aaa;">
+                            <i class="fas fa-chart-bar" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                            <p>Generate a report to view data here.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+
+</html>
